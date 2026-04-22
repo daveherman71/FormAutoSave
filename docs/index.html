@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormAutoSave Demo</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome 6 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            padding-top: 56px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            margin-bottom: 50px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .card {
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+            border: none;
+            margin-bottom: 30px;
+        }
+
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #statusbar {
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .badge-demo {
+            font-size: 0.9em;
+            margin: 0 3px;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .feature-card {
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .code-block {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+
+        .demo-form {
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-edit"></i> FormAutoSave Demo
+            </a>
+            <span class="navbar-text">
+                <span id="statusbar" class="text-warning px-2"></span>
+            </span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="container text-center">
+            <h1 class="display-3 mb-3">
+                <i class="fas fa-edit"></i> FormAutoSave
+            </h1>
+            <p class="lead fs-4 mb-4">Never lose your form data again!</p>
+            <div class="mb-4">
+                <span class="badge bg-light text-dark badge-demo">
+                    <i class="fas fa-check-circle text-success"></i> HTML5 Dialog
+                </span>
+                <span class="badge bg-light text-dark badge-demo">
+                    <i class="fas fa-check-circle text-success"></i> Zero Dependencies
+                </span>
+            </div>
+            <a href="https://github.com/daveherman71/FormAutoSave" class="btn btn-success btn-lg">
+                <i class="fab fa-github"></i> View on GitHub
+            </a>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Features -->
+        <div class="row text-center mb-5">
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body">
+                        <i class="fas fa-sync-alt feature-icon"></i>
+                        <h3 class="h5">Auto-Save</h3>
+                        <p class="text-muted">Automatically saves as you type with smart debouncing</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body">
+                        <i class="fas fa-shield-alt feature-icon"></i>
+                        <h3 class="h5">Secure</h3>
+                        <p class="text-muted">Excludes passwords and sensitive fields automatically</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body">
+                        <i class="fas fa-cogs feature-icon"></i>
+                        <h3 class="h5">Configurable</h3>
+                        <p class="text-muted">Highly customizable with extensive options</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Forms -->
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card demo-form">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="card-title mb-0">
+                            <i class="fas fa-envelope"></i> Try It Out - Contact Form
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info d-flex align-items-top" role="alert">
+                            <i class="fas fa-info-circle me-2 mt-1"></i>
+                            <div>Start typing in the fields below and keep your eyes on the top right of the screen.<br>Refresh the page to see your data restored!</div>
+                        </div>
+
+                        <form class="form-autosave" id="demoForm">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">
+                                    <i class="fas fa-user"></i> Name
+                                </label>
+                                <input type="text" class="form-control" id="name" name="name" placeholder="Your name">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">
+                                    <i class="fas fa-envelope"></i> Email
+                                </label>
+                                <input type="email" class="form-control" id="email" name="email" placeholder="your@email.com">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">
+                                    <i class="fas fa-phone"></i> Phone
+                                </label>
+                                <input type="tel" class="form-control" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="subject" class="form-label">
+                                    <i class="fas fa-tag"></i> Subject
+                                </label>
+                                <select class="form-select" id="subject" name="subject">
+                                    <option value="">Choose a subject...</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="support">Technical Support</option>
+                                    <option value="sales">Sales Question</option>
+                                    <option value="feedback">Feedback</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="message" class="form-label">
+                                    <i class="fas fa-comment"></i> Message
+                                </label>
+                                <textarea class="form-control" id="message" name="message" rows="4" placeholder="Your message..."></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter">
+                                    <label class="form-check-label" for="newsletter">
+                                        <i class="fas fa-envelope-open-text"></i> Subscribe to newsletter
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" name="terms">
+                                    <label class="form-check-label" for="terms">
+                                        <i class="fas fa-file-contract"></i> I agree to the terms and conditions
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Submit
+                                </button>
+                                <button type="reset" class="btn btn-outline-secondary">
+                                    <i class="fas fa-redo"></i> Reset
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- How It Works -->
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h3 class="card-title mb-0">
+                            <i class="fas fa-question-circle"></i> How It Works
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li class="mb-2">
+                                <i class="fas fa-check text-success me-2"></i>
+                                Data is saved automatically as you type
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-database text-success me-2"></i>
+                                Stored securely in your browser's localStorage
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-rotate text-success me-2"></i>
+                                Automatically restored when you return
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-clock text-success me-2"></i>
+                                Data expires after 7 days (configurable)
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-lock text-success me-2"></i>
+                                Password fields are never saved
+                            </li>
+                            <li class="mb-2">
+                                <i class="fas fa-layer-group text-success me-2"></i>
+                                Works with multiple forms on one page
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Code Example -->
+                <div class="card">
+                    <div class="card-header bg-dark text-white">
+                        <h3 class="card-title mb-0">
+                            <i class="fas fa-code"></i> Quick Start
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="code-block">
+                            <pre class="mb-0"><code>&lt;!-- Add class to your form --&gt;
+&lt;form class="form-autosave" id="myForm"&gt;
+    &lt;input type="text" class="form-control" name="name"&gt;
+    &lt;button type="submit" class="btn btn-primary"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;
+
+&lt;!-- Include the script --&gt;
+&lt;script src="formAutoSave.js"&gt;&lt;/script&gt;</code></pre>
+                        </div>
+
+                        <div class="alert alert-warning mt-3 mb-0" role="alert">
+                            <i class="fas fa-lightbulb me-2"></i>
+                            <strong>That's it!</strong> Your form will now automatically save and restore data.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Examples -->
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h3 class="card-title mb-0">
+                            <i class="fas fa-terminal"></i> API Methods
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <h5><i class="fas fa-save text-primary"></i> Manual Save</h5>
+                                <div class="code-block">
+                                    <code>formAutoSave.saveForm('demoForm');</code>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h5><i class="fas fa-save text-primary"></i> Manual Clear</h5>
+                                <div class="code-block">
+                                    <code>formAutoSave.clearForm('demoForm');</code>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h5><i class="fas fa-trash text-danger"></i> Save All Data</h5>
+                                <div class="code-block">
+                                    <code>formAutoSave.saveAllForms();</code>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h5><i class="fas fa-trash text-danger"></i> Clear All Data</h5>
+                                <div class="code-block">
+                                    <code>formAutoSave.clearAllForms();</code>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h5><i class="fas fa-file-export text-success"></i> Export Data</h5>
+                                <div class="code-block">
+                                    <code>formAutoSave.export('demoForm');</code>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <h5><i class="fas fa-info-circle text-info"></i> Storage Info</h5>
+                                <div class="code-block">
+                                    <code>formAutoSave.getStorageInfo();</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Configuration -->
+                <div class="card">
+                    <div class="card-header bg-warning text-dark">
+                        <h3 class="card-title mb-0">
+                            <i class="fas fa-sliders-h"></i> Configuration Options (for this demo)
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Option</th>
+                                        <th>Default</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>formSelector</code></td>
+                                        <td><code>'.form-autosave'</code></td>
+                                        <td>CSS selector for forms</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>statusSelector</code></td>
+                                        <td><code>#statusbar</code></td>
+                                        <td>Global status element</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>storagePrefix</code></td>
+                                        <td><code>form_autosave_</code></td>
+                                        <td>Prefix for storage keys</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>debounceDelay</code></td>
+                                        <td><code>500</code></td>
+                                        <td>Delay in milliseconds</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>maxAge</code></td>
+                                        <td><code>7 days</code></td>
+                                        <td>Data expiration time</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>useSessionStorage</code></td>
+                                        <td><code>false</code></td>
+                                        <td>Use sessionStorage instead of localStorage</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>useSilentMode</code></td>
+                                        <td><code>false</code></td>
+                                        <td>Auto-restore without prompt</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>showNotifications</code></td>
+                                        <td><code>true</code></td>
+                                        <td>Show save status indicators</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0">
+                <a href="https://github.com/daveherman71/FormAutoSave">
+                    <i class="fab fa-github"></i> View on GitHub
+                </a>
+                <span class="mx-2">|</span>
+                <a href="https://github.com/daveherman71/FormAutoSave/blob/main/LICENSE">
+                    <i class="fas fa-balance-scale"></i> MIT License
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- FormAutoSave -->
+    <script src="formAutoSave.min.js"></script>
+
+    <script>
+
+		const formAutoSave = new FormAutoSave({
+			statusSelector: '#statusbar'
+		});
+
+        // Log events to console for demo purposes
+        console.log('%c FormAutoSave Demo Loaded! ', 'background: #667eea; color: white; font-size: 14px; padding: 5px 10px; border-radius: 3px;');
+        console.log('Try filling out the form and refreshing the page!');
+    </script>
+</body>
+</html>

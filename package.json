@@ -1,0 +1,31 @@
+{
+  "name": "form-autosave",
+  "version": "1.0.0",
+  "description": "A JavaScript library for automatically saving and restoring form data using browser localStorage/sessionStorage.",
+  "main": "formAutoSave.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/daveherman71/FormAutoSave.git"
+  },
+  "keywords": [
+    "form",
+    "autosave",
+    "localStorage",
+    "sessionStorage",
+    "form-persistence",
+    "javascript",
+    "browser-storage"
+  ],
+  "author": "David Herman",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/daveherman71/FormAutoSave/issues"
+  },
+  "homepage": "https://github.com/daveherman71/FormAutoSave#readme",
+  "peerDependencies": {},
+  "devDependencies": {},
+  "dependencies": {}
+}
